@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: #fff0f5; overflow: hidden; height: 100vh; }
+#welcome { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffdde1); padding: 20px; }
+#welcome h1 { font-size: 42px; color: #d6336c; margin-bottom: 10px; }
+#welcome p { font-size: 18px; color: #555; margin-bottom: 25px; }
+.big-btn { padding: 15px 35px; font-size: 20px; border: none; border-radius: 50px; background: #ff4d6d; color: white; cursor: pointer; box-shadow: 0 10px 25px rgba(255,77,109,.4); }
+.big-btn:active { transform: scale(0.95); }
+#dashboard { display: none; height: 100vh; position: relative; background: linear-gradient(180deg, #fff5f7, #ffe3ec); flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+#dashboard h2 { font-size: 28px; color: #d6336c; margin-bottom: 5px; }
+#dashboard p { color: #666; margin-bottom: 30px; }
+.envelope { font-size: 90px; cursor: pointer; animation: bounce 1.2s infinite; }
+@keyframes bounce { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} }
+#runawayBtn { position: absolute; padding: 14px 28px; font-size: 18px; border: none; border-radius: 50px; background: #ff4d6d; color: white; cursor: pointer; transition: all 0.25s ease; box-shadow: 0 8px 20px rgba(0,0,0,.2); z-index: 10; }
+#hint { margin-top: 110px; color: #999; font-size: 14px; font-style: italic; }
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); align-items: center; justify-content: center; z-index: 100; }
+.joption { background: #f0f0f0; width: 320px; border: 2px solid #999; box-shadow: 5px 5px 0 #888; border-radius: 4px; overflow: hidden; }
+.joption-title { background: #0058e6; color: white; padding: 8px 12px; font-size: 13px; display: flex; justify-content: space-between; }
+.joption-body { padding: 22px 16px; display: flex; gap: 12px; align-items: center; background: white; }
+.joption-body .icon { font-size: 38px; }
+.joption-body p { font-size: 17px; font-weight: bold; color: #222; }
+.joption-btns { padding: 12px; display: flex; justify-content: center; gap: 10px; background: #f0f0f0; }
+.joption-btns button { padding: 8px 28px; border: 1px solid #555; background: white; cursor: pointer; font-size: 15px; border-radius: 3px; }
+.joption-btns button:hover { background: #e0e0ff; border-color: #0058e6; }
+#final { display: none; height: 100vh; position: relative; overflow-y: auto; color: white; text-align: center; padding: 30px 20px; background: linear-gradient(rgba(0,0,0,.55), rgba(214,51,108,.65)), url('photo1.jpg') center/cover, url('photo2.jpg') center/cover; }
+#final h1 { font-size: 38px; margin-top: 40px; text-shadow: 2px 2px 10px #000; }
+#final .letter { background: rgba(255,255,255,.92); color: #333; max-width: 500px; margin: 25px auto; padding: 25px; border-radius: 20px; line-height: 1.7; text-align: left; }
+#final .letter b { color: #d6336c; }
+.heart-fall { position: fixed; top: -20px; animation: fall linear infinite; z-index: 200; pointer-events: none; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop></audio>
+<div id="welcome">
+<div style="font-size:80px;">💌</div>
+<h1>Hi mommy! ❤️</h1>
+<p>I made something special for you...<br>for our anniversary.</p>
+<button class="big-btn" onclick="startGift()">▶ Play Music & Open Gift</button>
+<p style="margin-top:15px; font-size:13px;">(turn on your volume 🔊)</p>
+</div>
+<div id="dashboard">
+<div class="envelope" onclick="showRunaway()">💌</div>
+<h2>Happy Anniversary! 🎉</h2>
+<p>I have a message for you...<br>Tap the envelope to open it.</p>
+<button id="runawayBtn" style="display:none;" onclick="tryCatch()">Open Message 💌</button>
+<p id="hint"></p>
+</div>
+<div class="modal-bg" id="loveModal">
+<div class="joption">
+<div class="joption-title"><span>Message</span><span>✕</span></div>
+<div class="joption-body">
+<div class="icon">❓</div>
+<p>Do you love me?</p>
+</div>
+<div class="joption-btns">
+<button onclick="answeredYes()">Yes</button>
+<button onclick="answeredYes()">Yess</button>
+</div>
+</div>
+</div>
+<div id="final">
+<h1>I Knew It! 😍<br>You Love Me!</h1>
+<div class="letter">
+<p>Hi my mimi,</p><br>
+<p>Happy Anniversary! ❤️</p><br>
+<p><b>Thank you for staying.</b> Thank you for all mommy sa pag palangga sakon maskin kis a di na ma inchindehan batasan ko hahahaha, sige lang ah pati ako man gani ga antus ka pagka suplada mo man wish ko lang d kana mag selos sa mga babayi ngana kag tandaan mo ikaw lang akon palalab.</p><br>
+<p>4 years nata bha pro gamay lana nga tuig ah damo pa ma abot gamay nalang nga antus kag tuon maka graduate nata.</p><br>
+<p>Basta tuon kalang mayu huh ari lang di si dada para buligan kaw i love you hehehehe.</p><br>
+<p style="text-align:right;"><b>— Love, Dada❤️</b><br>Forever yours</p>
+</div>
+<p style="font-size:12px; opacity:.8;">Made with love, and more esme.</p>
+</div>
+<script>
+let clicks = 0;
+const music = document.getElementById('bgMusic');
+let musicLoaded = false;
+async function loadMusic() {
+  if (musicLoaded) return;
+  try {
+    let res = await fetch('https://itunes.apple.com/search?term=James+Arthur+Say+You+Wont+Let+Go&media=music&limit=1');
+    let data = await res.json();
+    if (data.results && data.results[0]) {
+      music.src = data.results[0].previewUrl;
+      musicLoaded = true;
+    }
+  } catch(e) {}
+}
+async function startGift() {
+  await loadMusic();
+  music.play().catch(()=>{});
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'flex';
+  startHearts();
+}
+function showRunaway() {
+  const btn = document.getElementById('runawayBtn');
+  btn.style.display = 'block';
+  btn.style.left = '50%';
+  btn.style.top = '65%';
+  btn.style.transform = 'translateX(-50%)';
+  document.getElementById('hint').innerText = " Try mo pindutin yung button...";
+}
+function tryCatch() {
+  clicks++;
+  const btn = document.getElementById('runawayBtn');
+  const hint = document.getElementById('hint');
+  if (clicks < 3) {
+    const x = Math.random() * 70 + 10;
+    const y = Math.random() * 60 + 15;
+    btn.style.left = x + '%';
+    btn.style.top = y + '%';
+    btn.style.transform = 'translate(0,0)';
+    if (clicks == 1) hint.innerText = "Oops! Dasigaa!";
+    if (clicks == 2) hint.innerText = "isa pa hahahha, Last try!🏃‍♀️💨";
+  } else {
+    hint.innerText = "Baw sagad mommy bah! 😘";
+    setTimeout(() => { document.getElementById('loveModal').style.display = 'flex'; }, 400);
+  }
+}
+function answeredYes() {
+  document.getElementById('loveModal').style.display = 'none';
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('final').style.display = 'block';
+  startHearts();
+}
+function startHearts() {
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart-fall';
+    h.innerText = ['❤️','💖','💕','✨'][Math.floor(Math.random()*4)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (Math.random()*20+15)+'px';
+    h.style.animationDuration = (Math.random()*3+2)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(), 5000);
+  }, 400);
+}
+</script>
+</body>
+  </html>
